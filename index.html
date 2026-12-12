@@ -6,118 +6,52 @@
 <meta name="theme-color" content="#11131a">
 <title>NOX TASKS</title>
 <style>
-:root{--bg:#0d0f15;--panel:#151923;--panel2:#1b2130;--line:#2b3242;--muted:#929bad;--text:#edf0f6;--accent:#b8a0ff;--hour:64px}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#24213b 0,transparent 42%),var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
-button,input,select{font:inherit}button{cursor:pointer}
-.app{max-width:1500px;margin:auto;padding:24px}
-header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:22px}
-.brand{display:flex;align-items:center;gap:12px}.mark{width:44px;height:44px;border-radius:14px;background:linear-gradient(145deg,#a88cff,#6251a8);display:grid;place-items:center;color:#111;font-weight:900;font-size:21px;box-shadow:0 8px 28px #8b72df33}
-h1{font-size:20px;letter-spacing:3px;margin:0}.sub{font-size:12px;color:var(--muted);margin-top:3px}
-.actions{display:flex;gap:9px;align-items:center}.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:10px 14px;border-radius:12px}.btn.primary{background:var(--accent);border-color:var(--accent);color:#171322;font-weight:750}.btn:hover{filter:brightness(1.12)}
-.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);padding:13px;border-radius:16px;margin-bottom:14px}
-.weeknav{display:flex;align-items:center;gap:10px}.weeknav strong{min-width:190px;text-align:center;font-size:14px}.iconbtn{width:36px;height:36px;border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:10px}
-.hint{font-size:12px;color:var(--muted)}
-.calendar{border:1px solid var(--line);border-radius:16px;overflow:auto;background:var(--panel);direction:ltr}
-.week{min-width:850px;display:grid;grid-template-columns:68px repeat(6,minmax(125px,1fr))}
-.corner,.dayhead{height:64px;background:#171c27;border-bottom:1px solid var(--line);border-left:1px solid var(--line);display:flex;align-items:center;justify-content:center}
-.dayhead{flex-direction:column;gap:4px;color:var(--text);font-size:13px;direction:rtl}.dayhead small{color:var(--muted);font-size:11px}
-.timecol{position:relative;background:#171c27}.time{height:var(--hour);border-bottom:1px solid var(--line);color:var(--muted);font-size:11px;text-align:center;padding-top:7px;direction:ltr}
-.day{position:relative;border-left:1px solid var(--line);background:repeating-linear-gradient(to bottom,transparent 0,transparent calc(var(--hour) - 1px),#303747 calc(var(--hour) - 1px),#303747 var(--hour));}
-.day .slot{height:var(--hour);cursor:pointer}.day .slot:hover{background:#ffffff08}
-.task{position:absolute;right:5px;left:5px;border-radius:9px;padding:7px 8px;overflow:hidden;color:#11131a;z-index:2;cursor:pointer;box-shadow:0 3px 12px #0003;border:1px solid #ffffff35;text-align:right;min-height:25px}
-.task b{font-size:12px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.task span{font-size:10px;opacity:.8;display:block;direction:ltr;text-align:right;margin-top:3px}
-.task .priority{position:absolute;top:5px;left:5px;font-style:normal;font-size:9px;font-weight:800;padding:2px 5px;border-radius:6px;background:#111c;color:#fff}
-.task .priority.high{background:#7d2637;color:#fff}.task .priority.medium{background:#4b3d78;color:#fff}.task .priority.low{background:#315b4a;color:#fff}
-.empty{padding:28px;text-align:center;color:var(--muted);font-size:13px}
-.modalback{position:fixed;inset:0;background:#05060acc;display:none;align-items:center;justify-content:center;padding:16px;z-index:10}.modalback.open{display:flex}
-.modal{width:min(440px,100%);background:#171c27;border:1px solid #343c4e;border-radius:19px;padding:20px;box-shadow:0 25px 90px #0009}
-.modalhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.modal h2{font-size:18px;margin:0}
-.close{border:0;background:transparent;color:var(--muted);font-size:24px}
-.field{margin:13px 0}.field label{display:block;font-size:12px;color:#b8c0ce;margin-bottom:7px}.field input,.field select{width:100%;background:#0f131c;color:var(--text);border:1px solid #343c4e;border-radius:10px;padding:11px;outline:none}.field input:focus,.field select:focus{border-color:var(--accent)}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.colorrow{display:flex;align-items:center;gap:10px}.colorrow input{width:48px;height:40px;padding:3px}
-.reminder{display:flex;align-items:center;gap:9px;background:#10151f;border:1px solid var(--line);padding:11px;border-radius:11px}.reminder input{accent-color:var(--accent)}.reminder label{margin:0;color:var(--text)}
-.modalfoot{display:flex;gap:9px;margin-top:20px}.modalfoot button{flex:1}.delete{color:#ff9caa;border-color:#643641;background:#281820}
-.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#242b3a;border:1px solid #414b60;padding:11px 16px;border-radius:12px;font-size:13px;z-index:20;display:none;max-width:90%;text-align:center}
-@media(max-width:650px){.app{padding:14px}.brand h1{font-size:17px}.actions .btn{padding:9px 10px;font-size:12px}.toolbar{align-items:flex-start}.weeknav{width:100%;justify-content:space-between}.weeknav strong{min-width:0}.hint{width:100%}}
+:root{--bg:#0d0f15;--panel:#151923;--panel2:#1b2130;--line:#2b3242;--muted:#929bad;--text:#edf0f6;--accent:#b8a0ff}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -15%,#24213b 0,transparent 42%),var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}button,input,select{font:inherit}button{cursor:pointer}
+.app{max-width:760px;margin:auto;padding:22px 16px 50px}header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:24px}.brand{display:flex;align-items:center;gap:11px}.mark{width:44px;height:44px;border-radius:14px;background:linear-gradient(145deg,#a88cff,#6251a8);display:grid;place-items:center;color:#111;font-weight:900;font-size:21px;box-shadow:0 8px 28px #8b72df33}h1{font-size:19px;letter-spacing:3px;margin:0}.sub{font-size:12px;color:var(--muted);margin-top:3px}.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:10px 13px;border-radius:12px}.btn.primary{background:var(--accent);border-color:var(--accent);color:#171322;font-weight:750}.btn.danger{color:#ff9caa;border-color:#643641;background:#281820}.btn:active{transform:scale(.98)}
+.daybar{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--panel);border:1px solid var(--line);padding:13px;border-radius:16px;margin-bottom:14px}.daynav{display:flex;align-items:center;gap:10px}.daynav strong{min-width:150px;text-align:center;font-size:14px}.iconbtn{width:36px;height:36px;border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:10px;font-size:19px}.dayactions{display:flex;gap:8px;flex-wrap:wrap}.summary{display:flex;justify-content:space-between;align-items:center;margin:18px 3px 10px;color:var(--muted);font-size:12px}.progress{height:5px;background:#252b39;border-radius:9px;overflow:hidden;margin:0 2px 15px}.progress i{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}
+.list{display:flex;flex-direction:column;gap:9px}.item{display:flex;align-items:center;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:13px;min-height:66px}.item.done{opacity:.58}.check{width:21px;height:21px;accent-color:var(--accent);flex:none}.taskbody{min-width:0;flex:1}.taskname{font-size:14px;font-weight:650;overflow-wrap:anywhere}.done .taskname{text-decoration:line-through;color:var(--muted)}.meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;color:var(--muted);font-size:11px;margin-top:5px}.dot{width:7px;height:7px;border-radius:50%;display:inline-block}.priority{font-size:10px;padding:2px 7px;border-radius:7px;background:#29243c;color:#d4c7ff}.priority.high{background:#492532;color:#ffb4c0}.priority.low{background:#203b32;color:#a9e2c7}.itembtn{border:0;background:transparent;color:var(--muted);font-size:18px;padding:5px 7px;border-radius:8px}.itembtn:hover{background:#ffffff0c;color:var(--text)}.empty{background:var(--panel);border:1px dashed #3a4254;border-radius:16px;padding:35px 18px;text-align:center;color:var(--muted);font-size:13px;line-height:1.9}.empty b{display:block;color:var(--text);font-size:15px;margin-bottom:4px}
+.modalback{position:fixed;inset:0;background:#05060acc;display:none;align-items:center;justify-content:center;padding:16px;z-index:10}.modalback.open{display:flex}.modal{width:min(440px,100%);max-height:92vh;overflow:auto;background:#171c27;border:1px solid #343c4e;border-radius:19px;padding:20px;box-shadow:0 25px 90px #0009}.modalhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.modal h2{font-size:18px;margin:0}.close{border:0;background:transparent;color:var(--muted);font-size:24px}.field{margin:13px 0}.field label{display:block;font-size:12px;color:#b8c0ce;margin-bottom:7px}.field input,.field select{width:100%;background:#0f131c;color:var(--text);border:1px solid #343c4e;border-radius:10px;padding:11px;outline:none}.field input:focus,.field select:focus{border-color:var(--accent)}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.colorrow{display:flex;align-items:center;gap:10px}.colorrow input{width:48px;height:40px;padding:3px}.reminder{display:flex;align-items:center;gap:9px;background:#10151f;border:1px solid var(--line);padding:11px;border-radius:11px}.reminder input{accent-color:var(--accent)}.reminder label{margin:0;color:var(--text)}.modalfoot{display:flex;gap:9px;margin-top:20px}.modalfoot button{flex:1}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#242b3a;border:1px solid #414b60;padding:11px 16px;border-radius:12px;font-size:13px;z-index:20;display:none;max-width:90%;text-align:center}
+@media(max-width:520px){.app{padding:16px 12px 40px}header{align-items:flex-start}.daybar{align-items:flex-start;flex-direction:column}.daynav{width:100%;justify-content:space-between}.dayactions{width:100%}.dayactions .btn{flex:1;font-size:11px;padding:9px 7px}.actions .btn{font-size:11px;padding:9px}.brand h1{font-size:16px}}
 </style>
 </head>
 <body>
 <div class="app">
-<header>
- <div class="brand"><div class="mark">N</div><div><h1>NOX TASKS</h1><div class="sub">مساحتك لتنظيم مهام الأسبوع</div></div></div>
- <div class="actions"><button class="btn" id="notifyBtn">تفعيل التذكيرات</button><button class="btn primary" id="addBtn">＋ مهمة جديدة</button></div>
-</header>
-<div class="toolbar">
- <div class="weeknav"><button class="iconbtn" id="prevWeek" aria-label="الأسبوع السابق">‹</button><strong id="weekLabel"></strong><button class="iconbtn" id="nextWeek" aria-label="الأسبوع التالي">›</button><button class="btn" id="todayBtn">هذا الأسبوع</button></div>
- <div class="hint">اضغط على مساحة فارغة لإضافة مهمة، أو على المهمة لتعديلها.</div>
+<header><div class="brand"><div class="mark">N</div><div><h1>NOX TASKS</h1><div class="sub">قائمة يومك، ببساطة</div></div></div><div class="actions"><button class="btn" id="notifyBtn">تفعيل التذكيرات</button></div></header>
+<section class="daybar"><div class="daynav"><button class="iconbtn" id="prevDay" aria-label="اليوم السابق">‹</button><strong id="dayLabel"></strong><button class="iconbtn" id="nextDay" aria-label="اليوم التالي">›</button><button class="btn" id="todayBtn">اليوم</button></div><div class="dayactions"><button class="btn" id="resetBtn">إعادة ضبط الإنجاز</button><button class="btn" id="copyBtn">تكرار القائمة للغد</button><button class="btn danger" id="clearBtn">تفريغ اليوم</button></div></section>
+<div class="summary"><span id="countLabel">0 مهام</span><span id="progressLabel">0% مكتمل</span></div><div class="progress"><i id="progressBar"></i></div>
+<div class="list" id="taskList"></div>
+<div style="display:flex;justify-content:center;margin-top:16px"><button class="btn primary" id="addBtn">＋ إضافة مهمة</button></div>
 </div>
-<div class="calendar"><div class="week" id="weekGrid"></div></div>
-</div>
-<div class="modalback" id="modalBack">
- <form class="modal" id="taskForm">
-  <div class="modalhead"><h2 id="modalTitle">مهمة جديدة</h2><button type="button" class="close" id="closeModal">×</button></div>
-  <div class="field"><label for="taskName">اسم المهمة</label><input id="taskName" maxlength="70" required placeholder="مثلاً: مراجعة الرياضيات"></div>
-  <div class="field"><label for="taskDate">اليوم</label><input id="taskDate" type="date" required></div>
-  <div class="row"><div class="field"><label for="startTime">من</label><input id="startTime" type="time" value="09:00" required></div><div class="field"><label for="endTime">إلى</label><input id="endTime" type="time" value="10:00" required></div></div>
-  <div class="field"><label>لون المهمة</label><div class="colorrow"><input id="taskColor" type="color" value="#b8a0ff"><span class="hint">اختر لونًا يعبّر عن نوع المهمة.</span></div></div>
-  <div class="field"><label for="taskPriority">أهمية المهمة</label><select id="taskPriority"><option value="low">منخفضة</option><option value="medium" selected>متوسطة</option><option value="high">عالية</option></select></div>
-  <div class="field"><div class="reminder"><input type="checkbox" id="reminderOn" checked><label for="reminderOn">تذكيري قبل بداية المهمة</label></div></div>
-  <div class="field"><div class="reminder"><input type="checkbox" id="ringOn" checked><label for="ringOn">تشغيل رنين مع التذكير</label></div></div>
-  <div class="field" id="reminderMinsWrap"><label for="reminderMins">قبل الموعد بـ</label><select id="reminderMins"><option value="5">5 دقائق</option><option value="10" selected>10 دقائق</option><option value="15">15 دقيقة</option><option value="30">30 دقيقة</option><option value="60">ساعة</option><option value="1440">يوم واحد</option></select></div>
-  <div class="modalfoot"><button class="btn primary" type="submit" id="saveBtn">حفظ المهمة</button><button class="btn delete" type="button" id="deleteBtn" hidden>حذف</button></div>
- </form>
-</div>
-<div class="toast" id="toast"></div>
+<div class="modalback" id="modalBack"><form class="modal" id="taskForm"><div class="modalhead"><h2 id="modalTitle">مهمة جديدة</h2><button type="button" class="close" id="closeModal">×</button></div>
+<div class="field"><label for="taskName">اسم المهمة</label><input id="taskName" maxlength="90" required placeholder="مثلاً: مراجعة الرياضيات"></div>
+<div class="field"><label for="taskTime">الوقت (اختياري)</label><input id="taskTime" type="time"></div>
+<div class="row"><div class="field"><label for="taskPriority">الأهمية</label><select id="taskPriority"><option value="low">منخفضة</option><option value="medium" selected>متوسطة</option><option value="high">عالية</option></select></div><div class="field"><label for="taskColor">لون المهمة</label><div class="colorrow"><input id="taskColor" type="color" value="#b8a0ff"></div></div></div>
+<div class="field"><div class="reminder"><input type="checkbox" id="reminderOn"><label for="reminderOn">تذكيري قبل وقت المهمة بـ 10 دقائق</label></div></div>
+<div class="modalfoot"><button class="btn primary" type="submit">حفظ المهمة</button><button class="btn danger" type="button" id="deleteBtn" hidden>حذف</button></div></form></div><div class="toast" id="toast"></div>
 <script>
 (()=>{
-const DAYS=['الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
-const START=6,END=23,HOUR=64;
-const $=id=>document.getElementById(id);
-let weekStart=monday(new Date()),tasks=load(),editing=null,notified=new Set();
-function monday(d){const x=new Date(d);x.setHours(0,0,0,0);x.setDate(x.getDate()-((x.getDay()+6)%7));return x}
-function dateKey(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
-function parseDate(s){const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)}
-function load(){try{return JSON.parse(localStorage.getItem('noxTasks')||'[]')}catch{return []}}
+const $=id=>document.getElementById(id),key=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'),parse=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)},fmt=d=>d.toLocaleDateString('ar-MA',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+let selected=new Date();selected.setHours(0,0,0,0);let tasks=load(),editing=null,notified=new Set();
+function load(){try{return JSON.parse(localStorage.getItem('noxTasks')||'[]').map(t=>({...t,done:!!t.done,priority:t.priority||'medium',color:t.color||'#b8a0ff'}))}catch{return []}}
 function save(){localStorage.setItem('noxTasks',JSON.stringify(tasks))}
-function timeMins(s){const [h,m]=s.split(':').map(Number);return h*60+m}
-function fmtDate(d){return d.toLocaleDateString('ar-MA',{day:'numeric',month:'short'})}
-function weekEnd(){const d=new Date(weekStart);d.setDate(d.getDate()+5);return d}
-function render(){
- $('weekLabel').textContent=fmtDate(weekStart)+' — '+fmtDate(weekEnd())+'، '+weekStart.getFullYear();
- const grid=$('weekGrid');grid.innerHTML='';
- const corner=document.createElement('div');corner.className='corner';corner.textContent='الوقت';grid.append(corner);
- for(let i=0;i<6;i++){const d=new Date(weekStart);d.setDate(d.getDate()+i);const h=document.createElement('div');h.className='dayhead';h.innerHTML='<span>'+DAYS[i]+'</span><small>'+fmtDate(d)+'</small>';grid.append(h)}
- const tc=document.createElement('div');tc.className='timecol';tc.style.height=((END-START)*HOUR)+'px';
- for(let hr=START;hr<END;hr++){const t=document.createElement('div');t.className='time';t.textContent=String(hr).padStart(2,'0')+':00';tc.append(t)}grid.append(tc);
- for(let i=0;i<6;i++){const d=new Date(weekStart);d.setDate(d.getDate()+i);const key=dateKey(d),col=document.createElement('div');col.className='day';col.style.height=((END-START)*HOUR)+'px';
- for(let hr=START;hr<END;hr++){const slot=document.createElement('div');slot.className='slot';slot.addEventListener('click',()=>openModal({date:key,start:String(hr).padStart(2,'0')+':00'}));col.append(slot)}
- tasks.filter(t=>t.date===key).forEach(t=>{const top=(timeMins(t.start)-START*60)/60*HOUR,height=(timeMins(t.end)-timeMins(t.start))/60*HOUR;const el=document.createElement('div');el.className='task';el.style.top=top+'px';el.style.height=Math.max(height-3,24)+'px';el.style.background=t.color;el.innerHTML='<b></b><span></span><em class="priority"></em>';el.querySelector('b').textContent=t.name;el.querySelector('span').textContent=t.start+' – '+t.end;const p=el.querySelector('.priority');p.className='priority '+(t.priority||'medium');p.textContent=({high:'عالية',medium:'متوسطة',low:'منخفضة'})[t.priority||'medium'];el.addEventListener('click',e=>{e.stopPropagation();openModal(null,t.id)});col.append(el)});
- grid.append(col)}
-}
-function toast(msg){const el=$('toast');el.textContent=msg;el.style.display='block';clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.style.display='none',2800)}
-function openModal(seed=null,id=null){editing=id;const t=id?tasks.find(x=>x.id===id):null;$('taskForm').reset();$('modalTitle').textContent=t?'تعديل المهمة':'مهمة جديدة';$('taskName').value=t?.name||'';$('taskDate').value=t?.date||seed?.date||dateKey(new Date());$('startTime').value=t?.start||seed?.start||'09:00';$('endTime').value=t?.end||'10:00';$('taskColor').value=t?.color||'#b8a0ff';$('taskPriority').value=t?.priority||'medium';$('reminderOn').checked=t?t.reminder!==false:true;$('ringOn').checked=t?t.ring!==false:true;$('reminderMins').value=String(t?.minutes??10);$('deleteBtn').hidden=!t;$('modalBack').classList.add('open');toggleReminder();$('taskName').focus()}
-function closeModal(){$('modalBack').classList.remove('open');editing=null}
-function toggleReminder(){$('reminderMinsWrap').style.display=$('reminderOn').checked?'block':'none'}
-$('reminderOn').addEventListener('change',toggleReminder);
-$('taskForm').addEventListener('submit',e=>{e.preventDefault();const name=$('taskName').value.trim(),date=$('taskDate').value,start=$('startTime').value,end=$('endTime').value;if(!name||!date||!start||!end)return;if(timeMins(end)<=timeMins(start)){toast('وقت النهاية يجب أن يكون بعد وقت البداية.');return}
- const data={id:editing||crypto.randomUUID(),name,date,start,end,color:$('taskColor').value,priority:$('taskPriority').value,reminder:$('reminderOn').checked,ring:$('ringOn').checked,minutes:Number($('reminderMins').value)};
- if(editing)tasks=tasks.map(t=>t.id===editing?data:t);else tasks.push(data);save();render();closeModal();toast(editing?'تم تحديث المهمة':'تمت إضافة المهمة')});
-$('deleteBtn').addEventListener('click',()=>{if(!editing)return;tasks=tasks.filter(t=>t.id!==editing);save();render();closeModal();toast('تم حذف المهمة')});
-$('closeModal').onclick=closeModal;$('modalBack').addEventListener('click',e=>{if(e.target===$('modalBack'))closeModal()});
-$('addBtn').onclick=()=>openModal({date:dateKey(new Date())});
-$('prevWeek').onclick=()=>{weekStart.setDate(weekStart.getDate()-7);render()};
-$('nextWeek').onclick=()=>{weekStart.setDate(weekStart.getDate()+7);render()};
-$('todayBtn').onclick=()=>{weekStart=monday(new Date());render()};
-$('notifyBtn').onclick=async()=>{if(!('Notification'in window)){toast('المتصفح لا يدعم إشعارات التذكير.');return}const p=await Notification.requestPermission();toast(p==='granted'?'تم تفعيل إشعارات NOX TASKS.':'لم يتم السماح بالإشعارات.');updateNotifyButton()};
-function updateNotifyButton(){$('notifyBtn').textContent=('Notification'in window&&Notification.permission==='granted')?'التذكيرات مفعّلة':'تفعيل التذكيرات'}
-let audioCtx=null;
-function unlockAudio(){try{const C=window.AudioContext||window.webkitAudioContext;if(C){if(!audioCtx)audioCtx=new C();if(audioCtx.state==='suspended')audioCtx.resume()}}catch(e){}}
-document.addEventListener('pointerdown',unlockAudio);
-function playRing(){try{if(!audioCtx)return;if(audioCtx.state==='suspended')audioCtx.resume();const now=audioCtx.currentTime;[0,0.28,0.56].forEach((offset,i)=>{const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();osc.type='sine';osc.frequency.value=i===1?880:660;gain.gain.setValueAtTime(0.0001,now+offset);gain.gain.exponentialRampToValueAtTime(0.16,now+offset+0.025);gain.gain.exponentialRampToValueAtTime(0.0001,now+offset+0.2);osc.connect(gain);gain.connect(audioCtx.destination);osc.start(now+offset);osc.stop(now+offset+0.22)})}catch(e){}}
-function checkReminders(){if(!('Notification'in window)||Notification.permission!=='granted')return;const now=Date.now();tasks.forEach(t=>{if(!t.reminder)return;const due=parseDate(t.date);const [h,m]=t.start.split(':').map(Number);due.setHours(h,m,0,0);const alertAt=due.getTime()-(t.minutes||0)*60000;const key=t.id+'-'+alertAt;if(now>=alertAt&&now<due.getTime()&& !notified.has(key)){new Notification('موعد المهمة قريب',{body:t.name+' — تبدأ '+t.start,tag:key});if(t.ring!==false)playRing();notified.add(key)}})}
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkReminders()});
-render();updateNotifyButton();checkReminders();setInterval(checkReminders,15000);
+function todayTasks(){return tasks.filter(t=>t.date===key(selected)).sort((a,b)=>(a.time||'').localeCompare(b.time||''))}
+function render(){const list=$('taskList'),items=todayTasks(),done=items.filter(t=>t.done).length,pct=items.length?Math.round(done/items.length*100):0;$('dayLabel').textContent=fmt(selected);$('countLabel').textContent=done+' من '+items.length+' مهام منجزة';$('progressLabel').textContent=pct+'% مكتمل';$('progressBar').style.width=pct+'%';list.innerHTML='';
+if(!items.length){list.innerHTML='<div class="empty"><b>يوم جديد، مساحة فارغة.</b>أضف أول مهمة وابدأ ترتيب يومك.</div>';return}
+items.forEach(t=>{const el=document.createElement('div');el.className='item'+(t.done?' done':'');const check=document.createElement('input');check.type='checkbox';check.className='check';check.checked=t.done;check.setAttribute('aria-label','إنجاز المهمة');check.onchange=()=>{t.done=check.checked;save();render()};const body=document.createElement('div');body.className='taskbody';const name=document.createElement('div');name.className='taskname';name.textContent=t.name;const meta=document.createElement('div');meta.className='meta';if(t.time){const tm=document.createElement('span');tm.textContent=t.time;meta.append(tm)}const dot=document.createElement('i');dot.className='dot';dot.style.background=t.color;meta.append(dot);const p=document.createElement('span');p.className='priority '+t.priority;p.textContent=({high:'عالية',medium:'متوسطة',low:'منخفضة'})[t.priority];meta.append(p);body.append(name,meta);const edit=document.createElement('button');edit.className='itembtn';edit.textContent='⋯';edit.setAttribute('aria-label','تعديل المهمة');edit.onclick=()=>openModal(t.id);el.append(check,body,edit);list.append(el)})}
+function toast(s){const e=$('toast');e.textContent=s;e.style.display='block';clearTimeout(toast.timer);toast.timer=setTimeout(()=>e.style.display='none',2600)}
+function openModal(id=null){editing=id;const t=id?tasks.find(x=>x.id===id):null;$('taskForm').reset();$('modalTitle').textContent=t?'تعديل المهمة':'مهمة جديدة';$('taskName').value=t?.name||'';$('taskTime').value=t?.time||'';$('taskPriority').value=t?.priority||'medium';$('taskColor').value=t?.color||'#b8a0ff';$('reminderOn').checked=!!t?.reminder;$('deleteBtn').hidden=!t;$('modalBack').classList.add('open');$('taskName').focus()}
+function close(){ $('modalBack').classList.remove('open');editing=null}
+$('taskForm').onsubmit=e=>{e.preventDefault();const data={id:editing||crypto.randomUUID(),date:key(selected),name:$('taskName').value.trim(),time:$('taskTime').value,priority:$('taskPriority').value,color:$('taskColor').value,reminder:$('reminderOn').checked,done:false};if(!data.name)return;if(editing){const old=tasks.find(t=>t.id===editing);data.done=old?.done||false;tasks=tasks.map(t=>t.id===editing?data:t)}else tasks.push(data);save();close();render();toast(editing?'تم تحديث المهمة':'تمت إضافة المهمة')};
+$('deleteBtn').onclick=()=>{if(!editing)return;tasks=tasks.filter(t=>t.id!==editing);save();close();render();toast('تم حذف المهمة')};
+$('closeModal').onclick=close;$('modalBack').onclick=e=>{if(e.target===$('modalBack'))close()};$('addBtn').onclick=()=>openModal();
+$('prevDay').onclick=()=>{selected.setDate(selected.getDate()-1);render()};$('nextDay').onclick=()=>{selected.setDate(selected.getDate()+1);render()};$('todayBtn').onclick=()=>{selected=new Date();selected.setHours(0,0,0,0);render()};
+$('resetBtn').onclick=()=>{const xs=todayTasks();if(!xs.length){toast('القائمة فارغة بالفعل');return}if(!confirm('إعادة ضبط الإنجاز؟ ستبقى المهام كما هي وتعود كلها غير مكتملة.'))return;xs.forEach(t=>t.done=false);save();render();toast('تمت إعادة ضبط قائمة اليوم')};
+$('clearBtn').onclick=()=>{const xs=todayTasks();if(!xs.length){toast('القائمة فارغة بالفعل');return}if(!confirm('تفريغ قائمة هذا اليوم بالكامل؟ لا يمكن التراجع عن الحذف.'))return;const k=key(selected);tasks=tasks.filter(t=>t.date!==k);save();render();toast('أصبحت قائمة اليوم فارغة')};
+$('copyBtn').onclick=()=>{const xs=todayTasks();if(!xs.length){toast('أضف مهام أولاً لتكرار القائمة');return}const tomorrow=new Date(selected);tomorrow.setDate(tomorrow.getDate()+1);const target=key(tomorrow);if(tasks.some(t=>t.date===target)&&!confirm('الغد يحتوي على مهام. هل تريد إضافة نسخة من قائمة اليوم إليه؟'))return;xs.forEach(t=>tasks.push({...t,id:crypto.randomUUID(),date:target,done:false}));save();toast('تم نسخ القائمة للغد دون حذف الأصل')};
+$('notifyBtn').onclick=async()=>{if(!('Notification'in window)){toast('المتصفح لا يدعم الإشعارات');return}const p=await Notification.requestPermission();toast(p==='granted'?'تم تفعيل الإشعارات':'لم يتم السماح بالإشعارات');notifyLabel()};
+function notifyLabel(){$('notifyBtn').textContent=('Notification'in window&&Notification.permission==='granted')?'التذكيرات مفعّلة':'تفعيل التذكيرات'}
+function reminders(){if(!('Notification'in window)||Notification.permission!=='granted')return;const now=new Date();tasks.forEach(t=>{if(!t.reminder||!t.time||t.done)return;const d=parse(t.date),[h,m]=t.time.split(':').map(Number);d.setHours(h,m,0,0);const at=d.getTime()-10*60000,k=t.id+'-'+at;if(now.getTime()>=at&&now.getTime()<d.getTime()&&!notified.has(k)){new Notification('موعد المهمة قريب',{body:t.name+' — '+t.time,tag:k});notified.add(k)}})}
+render();notifyLabel();reminders();setInterval(reminders,15000);
 })();
-</script>
-</body>
-</html>
+</script></body></html>
