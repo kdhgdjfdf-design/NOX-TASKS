@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#11131a">
+<title>NOX TASKS</title>
+<style>
+:root{--bg:#0d0f15;--panel:#151923;--panel2:#1b2130;--line:#2b3242;--muted:#929bad;--text:#edf0f6;--accent:#b8a0ff;--hour:64px}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#24213b 0,transparent 42%),var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
+button,input,select{font:inherit}button{cursor:pointer}
+.app{max-width:1500px;margin:auto;padding:24px}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:22px}
+.brand{display:flex;align-items:center;gap:12px}.mark{width:44px;height:44px;border-radius:14px;background:linear-gradient(145deg,#a88cff,#6251a8);display:grid;place-items:center;color:#111;font-weight:900;font-size:21px;box-shadow:0 8px 28px #8b72df33}
+h1{font-size:20px;letter-spacing:3px;margin:0}.sub{font-size:12px;color:var(--muted);margin-top:3px}
+.actions{display:flex;gap:9px;align-items:center}.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:10px 14px;border-radius:12px}.btn.primary{background:var(--accent);border-color:var(--accent);color:#171322;font-weight:750}.btn:hover{filter:brightness(1.12)}
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);padding:13px;border-radius:16px;margin-bottom:14px}
+.weeknav{display:flex;align-items:center;gap:10px}.weeknav strong{min-width:190px;text-align:center;font-size:14px}.iconbtn{width:36px;height:36px;border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:10px}
+.hint{font-size:12px;color:var(--muted)}
+.calendar{border:1px solid var(--line);border-radius:16px;overflow:auto;background:var(--panel);direction:ltr}
+.week{min-width:850px;display:grid;grid-template-columns:68px repeat(6,minmax(125px,1fr))}
+.corner,.dayhead{height:64px;background:#171c27;border-bottom:1px solid var(--line);border-left:1px solid var(--line);display:flex;align-items:center;justify-content:center}
+.dayhead{flex-direction:column;gap:4px;color:var(--text);font-size:13px;direction:rtl}.dayhead small{color:var(--muted);font-size:11px}
+.timecol{position:relative;background:#171c27}.time{height:var(--hour);border-bottom:1px solid var(--line);color:var(--muted);font-size:11px;text-align:center;padding-top:7px;direction:ltr}
+.day{position:relative;border-left:1px solid var(--line);background:repeating-linear-gradient(to bottom,transparent 0,transparent calc(var(--hour) - 1px),#303747 calc(var(--hour) - 1px),#303747 var(--hour));}
+.day .slot{height:var(--hour);cursor:pointer}.day .slot:hover{background:#ffffff08}
+.task{position:absolute;right:5px;left:5px;border-radius:9px;padding:7px 8px;overflow:hidden;color:#11131a;z-index:2;cursor:pointer;box-shadow:0 3px 12px #0003;border:1px solid #ffffff35;text-align:right;min-height:25px}
+.task b{font-size:12px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.task span{font-size:10px;opacity:.8;display:block;direction:ltr;text-align:right;margin-top:3px}
+.empty{padding:28px;text-align:center;color:var(--muted);font-size:13px}
+.modalback{position:fixed;inset:0;background:#05060acc;display:none;align-items:center;justify-content:center;padding:16px;z-index:10}.modalback.open{display:flex}
+.modal{width:min(440px,100%);background:#171c27;border:1px solid #343c4e;border-radius:19px;padding:20px;box-shadow:0 25px 90px #0009}
+.modalhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.modal h2{font-size:18px;margin:0}
+.close{border:0;background:transparent;color:var(--muted);font-size:24px}
+.field{margin:13px 0}.field label{display:block;font-size:12px;color:#b8c0ce;margin-bottom:7px}.field input,.field select{width:100%;background:#0f131c;color:var(--text);border:1px solid #343c4e;border-radius:10px;padding:11px;outline:none}.field input:focus,.field select:focus{border-color:var(--accent)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.colorrow{display:flex;align-items:center;gap:10px}.colorrow input{width:48px;height:40px;padding:3px}
+.reminder{display:flex;align-items:center;gap:9px;background:#10151f;border:1px solid var(--line);padding:11px;border-radius:11px}.reminder input{accent-color:var(--accent)}.reminder label{margin:0;color:var(--text)}
+.modalfoot{display:flex;gap:9px;margin-top:20px}.modalfoot button{flex:1}.delete{color:#ff9caa;border-color:#643641;background:#281820}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#242b3a;border:1px solid #414b60;padding:11px 16px;border-radius:12px;font-size:13px;z-index:20;display:none;max-width:90%;text-align:center}
+@media(max-width:650px){.app{padding:14px}.brand h1{font-size:17px}.actions .btn{padding:9px 10px;font-size:12px}.toolbar{align-items:flex-start}.weeknav{width:100%;justify-content:space-between}.weeknav strong{min-width:0}.hint{width:100%}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+ <div class="brand"><div class="mark">N</div><div><h1>NOX TASKS</h1><div class="sub">مساحتك لتنظيم مهام الأسبوع</div></div></div>
+ <div class="actions"><button class="btn" id="notifyBtn">تفعيل التذكيرات</button><button class="btn primary" id="addBtn">＋ مهمة جديدة</button></div>
+</header>
+<div class="toolbar">
+ <div class="weeknav"><button class="iconbtn" id="prevWeek" aria-label="الأسبوع السابق">‹</button><strong id="weekLabel"></strong><button class="iconbtn" id="nextWeek" aria-label="الأسبوع التالي">›</button><button class="btn" id="todayBtn">هذا الأسبوع</button></div>
+ <div class="hint">اضغط على مساحة فارغة لإضافة مهمة، أو على المهمة لتعديلها.</div>
+</div>
+<div class="calendar"><div class="week" id="weekGrid"></div></div>
+</div>
+<div class="modalback" id="modalBack">
+ <form class="modal" id="taskForm">
+  <div class="modalhead"><h2 id="modalTitle">مهمة جديدة</h2><button type="button" class="close" id="closeModal">×</button></div>
+  <div class="field"><label for="taskName">اسم المهمة</label><input id="taskName" maxlength="70" required placeholder="مثلاً: مراجعة الرياضيات"></div>
+  <div class="field"><label for="taskDate">اليوم</label><input id="taskDate" type="date" required></div>
+  <div class="row"><div class="field"><label for="startTime">من</label><input id="startTime" type="time" value="09:00" required></div><div class="field"><label for="endTime">إلى</label><input id="endTime" type="time" value="10:00" required></div></div>
+  <div class="field"><label>لون المهمة</label><div class="colorrow"><input id="taskColor" type="color" value="#b8a0ff"><span class="hint">اختر اللون الذي يميز هذه المهمة.</span></div></div>
+  <div class="field"><div class="reminder"><input type="checkbox" id="reminderOn" checked><label for="reminderOn">تذكيري قبل بداية المهمة</label></div></div>
+  <div class="field" id="reminderMinsWrap"><label for="reminderMins">قبل الموعد بـ</label><select id="reminderMins"><option value="5">5 دقائق</option><option value="10" selected>10 دقائق</option><option value="15">15 دقيقة</option><option value="30">30 دقيقة</option><option value="60">ساعة</option><option value="1440">يوم واحد</option></select></div>
+  <div class="modalfoot"><button class="btn primary" type="submit" id="saveBtn">حفظ المهمة</button><button class="btn delete" type="button" id="deleteBtn" hidden>حذف</button></div>
+ </form>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+(()=>{
+const DAYS=['الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+const START=6,END=23,HOUR=64;
+const $=id=>document.getElementById(id);
+let weekStart=monday(new Date()),tasks=load(),editing=null,notified=new Set();
+function monday(d){const x=new Date(d);x.setHours(0,0,0,0);x.setDate(x.getDate()-((x.getDay()+6)%7));return x}
+function dateKey(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function parseDate(s){const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)}
+function load(){try{return JSON.parse(localStorage.getItem('noxTasks')||'[]')}catch{return []}}
+function save(){localStorage.setItem('noxTasks',JSON.stringify(tasks))}
+function timeMins(s){const [h,m]=s.split(':').map(Number);return h*60+m}
+function fmtDate(d){return d.toLocaleDateString('ar-MA',{day:'numeric',month:'short'})}
+function weekEnd(){const d=new Date(weekStart);d.setDate(d.getDate()+5);return d}
+function render(){
+ $('weekLabel').textContent=fmtDate(weekStart)+' — '+fmtDate(weekEnd())+'، '+weekStart.getFullYear();
+ const grid=$('weekGrid');grid.innerHTML='';
+ const corner=document.createElement('div');corner.className='corner';corner.textContent='الوقت';grid.append(corner);
+ for(let i=0;i<6;i++){const d=new Date(weekStart);d.setDate(d.getDate()+i);const h=document.createElement('div');h.className='dayhead';h.innerHTML='<span>'+DAYS[i]+'</span><small>'+fmtDate(d)+'</small>';grid.append(h)}
+ const tc=document.createElement('div');tc.className='timecol';tc.style.height=((END-START)*HOUR)+'px';
+ for(let hr=START;hr<END;hr++){const t=document.createElement('div');t.className='time';t.textContent=String(hr).padStart(2,'0')+':00';tc.append(t)}grid.append(tc);
+ for(let i=0;i<6;i++){const d=new Date(weekStart);d.setDate(d.getDate()+i);const key=dateKey(d),col=document.createElement('div');col.className='day';col.style.height=((END-START)*HOUR)+'px';
+ for(let hr=START;hr<END;hr++){const slot=document.createElement('div');slot.className='slot';slot.addEventListener('click',()=>openModal({date:key,start:String(hr).padStart(2,'0')+':00'}));col.append(slot)}
+ tasks.filter(t=>t.date===key).forEach(t=>{const top=(timeMins(t.start)-START*60)/60*HOUR,height=(timeMins(t.end)-timeMins(t.start))/60*HOUR;const el=document.createElement('div');el.className='task';el.style.top=top+'px';el.style.height=Math.max(height-3,24)+'px';el.style.background=t.color;el.innerHTML='<b></b><span></span>';el.querySelector('b').textContent=t.name;el.querySelector('span').textContent=t.start+' – '+t.end;el.addEventListener('click',e=>{e.stopPropagation();openModal(null,t.id)});col.append(el)});
+ grid.append(col)}
+}
+function toast(msg){const el=$('toast');el.textContent=msg;el.style.display='block';clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.style.display='none',2800)}
+function openModal(seed=null,id=null){editing=id;const t=id?tasks.find(x=>x.id===id):null;$('taskForm').reset();$('modalTitle').textContent=t?'تعديل المهمة':'مهمة جديدة';$('taskName').value=t?.name||'';$('taskDate').value=t?.date||seed?.date||dateKey(new Date());$('startTime').value=t?.start||seed?.start||'09:00';$('endTime').value=t?.end||'10:00';$('taskColor').value=t?.color||'#b8a0ff';$('reminderOn').checked=t?t.reminder!==false:true;$('reminderMins').value=String(t?.minutes??10);$('deleteBtn').hidden=!t;$('modalBack').classList.add('open');toggleReminder();$('taskName').focus()}
+function closeModal(){$('modalBack').classList.remove('open');editing=null}
+function toggleReminder(){$('reminderMinsWrap').style.display=$('reminderOn').checked?'block':'none'}
+$('reminderOn').addEventListener('change',toggleReminder);
+$('taskForm').addEventListener('submit',e=>{e.preventDefault();const name=$('taskName').value.trim(),date=$('taskDate').value,start=$('startTime').value,end=$('endTime').value;if(!name||!date||!start||!end)return;if(timeMins(end)<=timeMins(start)){toast('وقت النهاية يجب أن يكون بعد وقت البداية.');return}
+ const data={id:editing||crypto.randomUUID(),name,date,start,end,color:$('taskColor').value,reminder:$('reminderOn').checked,minutes:Number($('reminderMins').value)};
+ if(editing)tasks=tasks.map(t=>t.id===editing?data:t);else tasks.push(data);save();render();closeModal();toast(editing?'تم تحديث المهمة':'تمت إضافة المهمة')});
+$('deleteBtn').addEventListener('click',()=>{if(!editing)return;tasks=tasks.filter(t=>t.id!==editing);save();render();closeModal();toast('تم حذف المهمة')});
+$('closeModal').onclick=closeModal;$('modalBack').addEventListener('click',e=>{if(e.target===$('modalBack'))closeModal()});
+$('addBtn').onclick=()=>openModal({date:dateKey(new Date())});
+$('prevWeek').onclick=()=>{weekStart.setDate(weekStart.getDate()-7);render()};
+$('nextWeek').onclick=()=>{weekStart.setDate(weekStart.getDate()+7);render()};
+$('todayBtn').onclick=()=>{weekStart=monday(new Date());render()};
+$('notifyBtn').onclick=async()=>{if(!('Notification'in window)){toast('المتصفح لا يدعم إشعارات التذكير.');return}const p=await Notification.requestPermission();toast(p==='granted'?'تم تفعيل إشعارات NOX TASKS.':'لم يتم السماح بالإشعارات.');updateNotifyButton()};
+function updateNotifyButton(){$('notifyBtn').textContent=('Notification'in window&&Notification.permission==='granted')?'التذكيرات مفعّلة':'تفعيل التذكيرات'}
+function checkReminders(){if(!('Notification'in window)||Notification.permission!=='granted')return;const now=Date.now();tasks.forEach(t=>{if(!t.reminder)return;const due=parseDate(t.date);const [h,m]=t.start.split(':').map(Number);due.setHours(h,m,0,0);const alertAt=due.getTime()-(t.minutes||0)*60000;const key=t.id+'-'+alertAt;if(now>=alertAt&&now<due.getTime()&& !notified.has(key)){new Notification('موعد المهمة قريب',{body:t.name+' — تبدأ '+t.start,tag:key});notified.add(key)}})}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkReminders()});
+render();updateNotifyButton();checkReminders();setInterval(checkReminders,15000);
+})();
+</script>
+</body>
+</html>
